@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCP vs UDP — WebSocket vs WebTransport HoL Blocking Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>TCP (websockets) vs UDP (Webtransport) realtime comparison</h1>
+    </div>
+    <div class="controls">
+      <div id="wsBadge" class="badge connecting" title="ws://127.0.0.1:8080/ws">
+        <span class="dot"></span>
+        <span>WS: <strong id="wsStatus">Connecting</strong></span>
+      </div>
+      <div id="wtBadge" class="badge connecting" title="https://127.0.0.1:4433/wt">
+        <span class="dot"></span>
+        <span>WT: <strong id="wtStatus">Connecting</strong></span>
+      </div>
+      <button id="reconnectBtn" type="button">Reconnect Both</button>
+    </div>
+  </header>
+
+  <div id="unsupportedBanner" class="banner">
+    <strong>WebTransport is not available in this browser</strong> (<code>window.WebTransport</code> is undefined).
+    Open <code>http://127.0.0.1:8080</code> in a recent browser.
+  </div>
+
+  <div id="errorBanner" class="banner"></div>
+
+  <main>
+    <!-- Left (WebSocket) -->
+    <section id="tcpPanel" class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="proto-pill tcp">TCP</span>
+          <h2>WebSocket Stream</h2>
+        </div>
+        <span class="endpoint">ws://127.0.0.1:8080/ws</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="tcpCanvas"></canvas>
+        <div class="stall-tag">STALL &gt; 100ms</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Received</div>
+          <div id="tcpReceived" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Lost</div>
+          <div id="tcpLost" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Last Seq</div>
+          <div id="tcpSeq" class="metric-value">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Current Gap</div>
+          <div id="tcpGap" class="metric-value">0 ms</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Max Stall (5s)</div>
+          <div id="tcpMaxStall" class="metric-value">0 ms</div>
+        </div>
+      </div>
+
+      <div class="sparkline-box">
+        <div class="sparkline-header">
+          <span>Inter-Arrival Time (last 150 packets)</span>
+          <span id="tcpScale">scale: 0–200 ms</span>
+        </div>
+        <canvas id="tcpSpark" class="sparkline-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Right (WebTransport) -->
+    <section id="udpPanel" class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="proto-pill udp">UDP</span>
+          <h2>WebTransport Datagrams</h2>
+        </div>
+        <span class="endpoint">https://127.0.0.1:4433/wt</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="udpCanvas"></canvas>
+        <div class="stall-tag">STALL &gt; 100ms</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Received</div>
+          <div id="udpReceived" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Lost</div>
+          <div id="udpLost" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Out-of-Order</div>
+          <div id="udpOoo" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Current Gap</div>
+          <div id="udpGap" class="metric-value">0 ms</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Max Stall (5s)</div>
+          <div id="udpMaxStall" class="metric-value">0 ms</div>
+        </div>
+      </div>
+
+      <div class="sparkline-box">
+        <div class="sparkline-header">
+          <span>Inter-Arrival Time (last 150 packets)</span>
+          <span id="udpScale">scale: 0–200 ms</span>
+        </div>
+        <canvas id="udpSpark" class="sparkline-canvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
