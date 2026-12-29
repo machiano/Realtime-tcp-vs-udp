@@ -1,6 +1,5 @@
 # TCP (WebSockets) vs UDP (WebTransport) : Realtime comparison
 
-
 - **TCP / WebSocket** (`ws://127.0.0.1:8080/ws`)
 - **UDP / WebTransport** (`https://127.0.0.1:4433/wt`, HTTP/3 over QUIC)
 
