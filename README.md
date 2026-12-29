@@ -55,4 +55,4 @@ TCP waits for every single packet, UDP ignores those that arrived late and keeps
 Check the UDP side for out of order packets when the setting is high. Some frames also dropped.
 Maybe noticeable because of some stuff helped by the network interface.
 
-<video src="lag_and_pktloss.mp4" controls></video>
+<video src="lag_and_pktloss_smaller.mp4" controls></video>
